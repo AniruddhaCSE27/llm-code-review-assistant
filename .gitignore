@@ -1,0 +1,12 @@
+﻿.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.streamlit/secrets.toml
+*.pyc
+*.pyo
+*.pyd
+*.log
+Thumbs.db
+.DS_Store
