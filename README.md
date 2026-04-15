@@ -1,10 +1,10 @@
 ﻿# LLM Code Review Assistant
 
-A Codex-style, diff-aware GitHub pull request review system that analyzes only changed lines and returns high-signal findings grounded in the patch.
+A production-grade, diff-aware GitHub pull request reviewer that combines deterministic code analysis with LLM reasoning to surface only high-signal findings tied to changed lines.
 
 Canonical project root: `C:\python\llm-code-review-assistant`
 
-## What It Does
+## Overview
 
 - Reviews GitHub pull requests by `owner`, `repo`, and `pr`
 - Restricts findings to actual changed new-file lines
@@ -12,10 +12,25 @@ Canonical project root: `C:\python\llm-code-review-assistant`
 - Filters low-signal output such as docstrings, long functions, deep nesting, readability, generic maintainability, and praise/noise findings
 - Provides both CLI and Streamlit interfaces backed by the same reviewer factory
 - Produces terminal, Markdown, and JSON output
+- Feels closer to a real engineering assistant than a prompt wrapper
 
 ## Architecture
 
-`CLI / Streamlit -> Shared Reviewer Factory -> GitHub Client -> Diff Parser -> AST Analyzer -> Rule Engine -> LLM Review Engine -> Report Formatter`
+```text
+CLI / Streamlit
+      |
+      v
+Shared Reviewer Factory
+      |
+      v
+GitHub Client -> Diff Parser -> AST Analyzer -> Rule Engine -> LLM Review Engine
+                                                            |
+                                                            v
+                                                Final Diff-Aware Validation
+                                                            |
+                                                            v
+                                               Markdown / JSON / Streamlit
+```
 
 Key design points:
 
@@ -28,6 +43,7 @@ Key design points:
 ## Features
 
 - Strict diff-aware review
+- Modular pipeline: diff parsing, AST analysis, rule engine, and LLM review
 - Shared CLI and Streamlit runtime path
 - Structured findings with severity, confidence, file, and line hint
 - Empty-state handling for clean pull requests
@@ -90,6 +106,16 @@ The UI supports:
 - findings display
 - clean empty state
 - JSON and Markdown downloads
+
+## GitHub Optimization
+
+Suggested repository description:
+
+`Codex-style, diff-aware LLM code review assistant for GitHub pull requests with AST analysis, rule-based validation, and Streamlit deployment support.`
+
+Suggested topics:
+
+`ai`, `llm`, `code-review`, `pull-request`, `streamlit`, `python`, `openai`, `github`, `ast`, `developer-tools`
 
 ## Deployment: Streamlit Community Cloud
 

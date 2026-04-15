@@ -168,9 +168,11 @@ def main() -> None:
                 json_output = services.report_formatter.to_json(review)
             except GitHubClientError as exc:
                 st.error(f"GitHub request failed: {exc}")
+                st.info("Check that the repository, pull request number, and GitHub credentials are valid.")
                 return
             except RuntimeError as exc:
                 st.error(f"Review generation failed: {exc}")
+                st.info("Verify your OpenAI configuration and try again.")
                 return
             except Exception as exc:
                 st.error(f"Unexpected error: {exc}")
@@ -179,6 +181,7 @@ def main() -> None:
                 if services is not None:
                     services.close()
 
+        st.subheader("Review Result")
         metric1, metric2, metric3 = st.columns(3)
         metric1.metric("Overall Risk", review.overall_risk.upper())
         metric2.metric("Findings", len(review.findings))
