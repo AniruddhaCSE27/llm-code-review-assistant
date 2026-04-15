@@ -2,8 +2,6 @@
 
 A production-grade, diff-aware GitHub pull request reviewer that combines deterministic code analysis with LLM reasoning to surface only high-signal findings tied to changed lines.
 
-Canonical project root: `C:\python\llm-code-review-assistant`
-
 ## Overview
 
 - Reviews GitHub pull requests by `owner`, `repo`, and `pr`
