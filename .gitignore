@@ -10,3 +10,10 @@ __pycache__/
 *.log
 Thumbs.db
 .DS_Store
+.venv
+venv
+__pycache__
+.pytest_cache
+node_modules
+dist
+build
